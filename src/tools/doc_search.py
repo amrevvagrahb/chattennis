@@ -6,7 +6,7 @@ _client = OpenAI()
 _col = chromadb.PersistentClient(path=str(CHROMA_DIR)).get_collection(COLLECTION)
 
 
-def doc_search_tool(query: str, n: int = 4, max_distance: float = 0.6) -> dict:
+def doc_search_tool(query: str, n: int = 6, max_distance: float = 0.8) -> dict:
     if not query.strip():
         return {"status": "invalid", "message": "Empty query."}
 

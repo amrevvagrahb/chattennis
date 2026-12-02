@@ -67,7 +67,7 @@ def tools_node(state: State) -> dict:
             "content": json.dumps(result, default=str),
         })
 
-        return {"messages": state["messages"] + new, "rounds": state["rounds"] + 1}
+    return {"messages": state["messages"] + new, "rounds": state["rounds"] + 1}
 
 
 def route(state: State) -> str:
