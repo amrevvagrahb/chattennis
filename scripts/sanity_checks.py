@@ -36,13 +36,26 @@ from src.tools.doc_search import doc_search_tool
 # print("chunks:", len(chunks))
 # print(chunks[10])
 
-queries = [
+# queries = [
+#     "How high is the net at the centre?",
+#     "What is a let?",
+#     "How do I bake bread?",
+# ]
+# for q in queries:
+#     r = doc_search_tool(q, max_distance=2.0)  
+#     print("\n", q)
+#     for p in r["passages"]:
+#         print(f'    {p["distance"]}  {p["source"][:20]} p.{p["page"]}  {p["text"][:90]!r}')
+
+from src.agent import ask
+
+for q in [
+    "What is Nadal's win rate on clay?",
     "How high is the net at the centre?",
-    "What is a let?",
-    "How do I bake bread?",
-]
-for q in queries:
-    r = doc_search_tool(q, max_distance=2.0)  # no filtering, just look at distances
-    print("\n", q)
-    for p in r["passages"]:
-        print(f'    {p["distance"]}  {p["source"][:20]} p.{p["page"]}  {p["text"][:90]!r}')
+    "Is Nadal's clay record dominant, and what is the net height?",
+    "Who is better?",
+]:
+    r = ask(q)
+    print("\nQ:", q)
+    print("tools:", r["tools_used"])
+    print("A:", r['answer'])

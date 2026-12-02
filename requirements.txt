@@ -4,3 +4,4 @@ pypdf
 chromadb
 openai
 python-dotenv
+langgraph
