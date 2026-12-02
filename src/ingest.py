@@ -2,6 +2,7 @@ import chromadb
 from dotenv import load_dotenv
 from openai import OpenAI
 from pypdf import PdfReader
+from pathlib import Path
 
 load_dotenv()
 
