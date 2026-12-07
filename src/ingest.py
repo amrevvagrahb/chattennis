@@ -42,7 +42,7 @@ def chunk_pages(pages: list[dict], size: int = 800, overlap: int = 100) -> list[
             start += step
     return chunks
 
-# chunk to embedding
+# chunk to vector
 def embed(texts: list[str], client: OpenAI) -> list[list[float]]:
     resp = client.embeddings.create(model=EMBED_MODEL, input=texts)
     return [d.embedding for d in resp.data]
