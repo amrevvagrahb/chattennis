@@ -3,6 +3,7 @@ import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
+# matches csvs to 1 big table
 def load_matches() -> pd.DataFrame:
     files = sorted(DATA_DIR.glob("atp_matches_*.csv"))
     if not files:
@@ -12,12 +13,13 @@ def load_matches() -> pd.DataFrame:
     df["year"] = df["tourney_date"].dt.year
     return df
 
+# get a table for a particular player
 def player_matches(df: pd.DataFrame, player: str)-> pd.DataFrame:
     played = df[(df["winner_name"] == player) | (df["loser_name"] == player)].copy()
     played["won"] = played["winner_name"] == player
     return played
 
-
+# get a players win rate
 def win_rate(df: pd.DataFrame, player: str, surface: str | None = None, year: int | None = None) -> dict:
     m = player_matches(df, player)
     if surface:
@@ -37,6 +39,7 @@ def win_rate(df: pd.DataFrame, player: str, surface: str | None = None, year: in
         "win_rate": round(wins / total, 3) if total else None
     }
 
+# get head to head between two players
 def head_to_head(df: pd.DataFrame, player1: str, player2: str,  surface: str | None = None) -> dict:
     m= df[
         ((df["winner_name"] == player1) & (df["loser_name"] == player2))
@@ -56,6 +59,7 @@ def head_to_head(df: pd.DataFrame, player1: str, player2: str,  surface: str | N
         "matches": len(m),
     }
 
+# get a players grand slam stats
 def grand_slam_record(df: pd.DataFrame, player: str) -> dict:
     slams = df[df["tourney_level"] == "G"]
     m = player_matches(slams, player)
@@ -69,7 +73,7 @@ def grand_slam_record(df: pd.DataFrame, player: str) -> dict:
         "finals_played": len(finals),
         "titles": int(finals["won"].sum()),
     }
-
+# get a players serving stats
 def serve_stats(df: pd.DataFrame, player: str, surface: str|None = None) -> dict:
     m = player_matches(df, player)
     if surface:
@@ -91,6 +95,7 @@ def serve_stats(df: pd.DataFrame, player: str, surface: str|None = None) -> dict
         "bp_saved_pct": round(mine("bpSaved").sum() / bp_faced, 3) if bp_faced else None,
     }
 
+# get a players recent form
 def recent_form(df: pd.DataFrame, player: str, n: int = 10) -> list[dict]:
     m = player_matches(df, player)
     m = m.sort_values(["tourney_date", "match_num"]).tail(n)
@@ -109,6 +114,7 @@ def recent_form(df: pd.DataFrame, player: str, n: int = 10) -> list[dict]:
         })
     return results
 
+# get stats of top players
 def top_players(
     df: pd.DataFrame,
     surface: str | None = None,
