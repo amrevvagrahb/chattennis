@@ -11,7 +11,7 @@ CHROMA_DIR = Path(__file__).resolve().parents[1] / "chroma_db"
 COLLECTION = "tennis_docs"
 EMBED_MODEL = "text-embedding-3-small"
 
-
+# pdfs to page objects
 def load_pages(docs_dir: Path = DOCS_DIR) -> list[dict]:
     pages = []
     for pdf in sorted(docs_dir.glob("*.pdf")):
@@ -22,7 +22,7 @@ def load_pages(docs_dir: Path = DOCS_DIR) -> list[dict]:
                 pages.append({"source": pdf.name, "page": i, "text": text})
     return pages
 
-
+# page objects to chunks
 def chunk_pages(pages: list[dict], size: int = 800, overlap: int = 100) -> list[dict]:
     chunks = []
     step = size - overlap
@@ -42,19 +42,19 @@ def chunk_pages(pages: list[dict], size: int = 800, overlap: int = 100) -> list[
             start += step
     return chunks
 
-
+# chunk to embedding
 def embed(texts: list[str], client: OpenAI) -> list[list[float]]:
     resp = client.embeddings.create(model=EMBED_MODEL, input=texts)
     return [d.embedding for d in resp.data]
 
-
+# build database
 def build_index() -> int:
     chunks = chunk_pages(load_pages())
     client = OpenAI()
     db = chromadb.PersistentClient(path=str(CHROMA_DIR))
 
     try:
-        db.delete_collection(COLLECTION)  # clean rebuild each run
+        db.delete_collection(COLLECTION)
     except Exception:
         pass
     col = db.create_collection(COLLECTION, metadata={"hnsw:space": "cosine"})

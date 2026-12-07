@@ -1,7 +1,7 @@
 from pathlib import Path
 import httpx
 
-HEADERS = {"User-Agent": "Mozilla/5.0"}  # the ITF site can reject plain Python requests
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 MATCH_BASE = "https://raw.githubusercontent.com/Aneeshers/tennis-sackmann-archive/main/atp"
 PDFS = {
