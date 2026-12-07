@@ -7,10 +7,12 @@ ALIASES = {
     "carlitos": "Carlos Alcaraz",
 }
 
+# matches table to list of player names
 def build_name_list(df: pd.DataFrame) -> list[str]:
     names = pd.concat([df["winner_name"], df["loser_name"]]).dropna().unique()
     return sorted(names)
 
+# which player does user mean
 def resolve_player(query: str, names: list[str]) -> list[str]:
     q = query.strip().lower()
 
