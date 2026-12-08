@@ -5,6 +5,7 @@ _DF = load_matches()
 _NAMES = build_name_list(_DF)
 
 
+# takes user query and gives name and problem
 def _pick(query: str):
     """Return (exact_name, None) if clear, else (None, problem_dict)."""
     matches = resolve_player(query, _NAMES)

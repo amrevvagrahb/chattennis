@@ -4,11 +4,12 @@ from typing import TypedDict
 from langgraph.graph import StateGraph, END
 from openai import OpenAI
 
-from src.ingest import load_dotenv  # noqa: F401  (importing ingest loads your .env)
 from src.tools.registry import TOOL_SCHEMAS, run_tool
 
+# react loop
+
 MODEL = "gpt-4o-mini"
-MAX_ROUNDS = 3  # the loop cap: at most 3 rounds of tool calls
+MAX_ROUNDS = 3  
 
 SYSTEM_PROMPT = """You are a tennis assistant with two kinds of tools:
 - stats tools: men's ATP match data, 2000-2024 only
@@ -32,7 +33,6 @@ class State(TypedDict):
 
 
 def model_node(state: State) -> dict:
-    # After MAX_ROUNDS we stop offering tools, which forces a final answer.
     tools = TOOL_SCHEMAS if state["rounds"] < MAX_ROUNDS else None
     kwargs = {"tools": tools} if tools else {}
     resp = client.chat.completions.create(
