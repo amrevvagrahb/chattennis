@@ -1,0 +1,37 @@
+[
+  {"id": "stats_clay_winrate", "question": "What is Nadal's win rate on clay?", "must_call": ["win_rate"], "answer_contains": ["90.2"], "expect_clarifying": false},
+  {"id": "stats_alias_rafa", "question": "What is rafa's clay win rate?", "must_call": ["win_rate"], "answer_contains": ["90.2"], "expect_clarifying": false},
+  {"id": "stats_nadal_overall", "question": "What is Nadal's overall win rate?", "must_call": ["win_rate"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "stats_federer_hard", "question": "What is Federer's win rate on hard courts?", "must_call": ["win_rate"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "stats_djokovic_2015", "question": "What was Djokovic's win rate in 2015?", "must_call": ["win_rate"], "answer_contains": [], "expect_clarifying": false},
+
+  {"id": "h2h_nadal_federer", "question": "What is the head-to-head record between Nadal and Federer?", "must_call": ["head_to_head"], "answer_contains": ["24", "17"], "expect_clarifying": false},
+  {"id": "h2h_djokovic_nadal", "question": "What's the head-to-head between Djokovic and Nadal?", "must_call": ["head_to_head"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "h2h_clay", "question": "Who leads Nadal vs Federer on clay?", "must_call": ["head_to_head"], "answer_contains": ["Nadal"], "expect_clarifying": false},
+  {"id": "h2h_alcaraz_sinner", "question": "What is the head-to-head between Alcaraz and Sinner?", "must_call": ["head_to_head"], "answer_contains": [], "expect_clarifying": false},
+
+  {"id": "slam_nadal_titles", "question": "How many Grand Slam titles has Nadal won?", "must_call": ["grand_slam_record"], "answer_contains": ["22"], "expect_clarifying": false},
+  {"id": "slam_federer_finals", "question": "How many Grand Slam finals has Federer played?", "must_call": ["grand_slam_record"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "slam_djokovic_record", "question": "What is Djokovic's Grand Slam record?", "must_call": ["grand_slam_record"], "answer_contains": [], "expect_clarifying": false},
+
+  {"id": "serve_isner_aces", "question": "How many aces per match does Isner hit?", "must_call": ["serve_stats"], "answer_contains": ["18.66"], "expect_clarifying": false},
+  {"id": "serve_compare", "question": "Who serves more aces, Nadal or Isner?", "must_call": ["serve_stats"], "answer_contains": ["Isner"], "expect_clarifying": false},
+
+  {"id": "form_nadal_last5", "question": "What were Nadal's last 5 matches?", "must_call": ["recent_form"], "answer_contains": ["Borges"], "expect_clarifying": false},
+
+  {"id": "top_clay_2019", "question": "Who had the best clay win rate in 2019?", "must_call": ["top_players"], "answer_contains": ["Nadal"], "expect_clarifying": false},
+  {"id": "top_wins_2010", "question": "Which players won the most matches in 2010?", "must_call": ["top_players"], "answer_contains": [], "expect_clarifying": false},
+
+  {"id": "docs_net_centre", "question": "How high is the net at the centre?", "must_call": ["doc_search"], "answer_contains": ["0.914"], "expect_clarifying": false},
+  {"id": "docs_net_posts", "question": "How high is the net at the posts?", "must_call": ["doc_search"], "answer_contains": ["1.07"], "expect_clarifying": false},
+  {"id": "docs_let", "question": "What is a let in tennis?", "must_call": ["doc_search"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "docs_tiebreak", "question": "How does a tie-break work?", "must_call": ["doc_search"], "answer_contains": [], "expect_clarifying": false},
+  {"id": "docs_amendments_2026", "question": "What changed in the 2026 amendments to the rules?", "must_call": ["doc_search"], "answer_contains": ["18"], "expect_clarifying": false},
+
+  {"id": "both_clay_and_net", "question": "Is Nadal's clay record dominant, and what is the net height at the centre?", "must_call": ["win_rate", "doc_search"], "answer_contains": ["90.2", "0.914"], "expect_clarifying": false},
+  {"id": "both_slams_and_let", "question": "How many Grand Slam titles has Federer won, and what is a let?", "must_call": ["grand_slam_record", "doc_search"], "answer_contains": [], "expect_clarifying": false},
+
+  {"id": "vague_better", "question": "Who is better?", "must_call": [], "answer_contains": [], "expect_clarifying": true},
+  {"id": "vague_who_wins", "question": "Who would win?", "must_call": [], "answer_contains": [], "expect_clarifying": true},
+  {"id": "ambiguous_name", "question": "What is Murray's win rate?", "must_call": [], "answer_contains": [], "expect_clarifying": true}
+]
