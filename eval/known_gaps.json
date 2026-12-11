@@ -1,0 +1,9 @@
+[
+  {"question": "Who won the most Grand Slam men's singles titles from 2000 to 2024?", "missing": "top_players can't rank by titles"},
+  {"question": "Who has served the most aces since 2000?", "missing": "top_players can't rank by aces"},
+  {"question": "What's Rafa's record at Roland Garros?", "missing": "grand_slam_record has no per-tournament filter"},
+  {"question": "What is Federer's record against Djokovic in Grand Slam matches?", "missing": "head_to_head has no tournament-level filter"},
+  {"question": "How many aces has Isner hit in total?", "missing": "serve_stats returns per-match averages only"},
+  {"question": "What percentage of first-serve points did Karlovic win?", "missing": "serve_stats lacks first-serve points won"},
+  {"question": "What was the final-set score of Isner vs Mahut at Wimbledon 2010?", "missing": "no lookup for one match's score"}
+]

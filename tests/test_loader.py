@@ -1,5 +1,5 @@
 import pytest 
-from src.tools.stats import load_matches
+from src.tools.stats import load_matches, head_to_head
 
 @pytest.fixture(scope="module")
 def df():
@@ -22,3 +22,10 @@ def test_year_range(df):
 
 def test_main_surfaces_present(df):
     assert {"Hard", "Clay", "Grass"} <= set(df["surface"].dropna().unique())
+
+def test_no_walkovers(df):
+    assert not df['score'].fillna('').str.contains('W/O').any()
+
+def test_h2h_excludes_walkover(df):
+    r = head_to_head(df, "Rafael Nadal", "Roger Federer")
+    assert (r['player1_wins'], r['player2_wins'])== (24, 16)

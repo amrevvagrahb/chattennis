@@ -5,13 +5,19 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 # matches csvs to 1 big table
 def load_matches() -> pd.DataFrame:
-    files = sorted(DATA_DIR.glob("atp_matches_*.csv"))
+    files = sorted(DATA_DIR.glob("atp_matches_[0-9][0-9][0-9][0-9].csv"))
     if not files:
         raise FileNotFoundError(f"No match CSVs found in {DATA_DIR}")
     df = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
+
+    # walkovers and defaults were never played, so they shouldn't count as matches
+    played = ~df["score"].fillna("").str.contains("W/O|DEF")
+    df = df[played].reset_index(drop=True)
+
     df["tourney_date"] = pd.to_datetime(df["tourney_date"], format="%Y%m%d")
     df["year"] = df["tourney_date"].dt.year
     return df
+
 
 # get a table for a particular player
 def player_matches(df: pd.DataFrame, player: str)-> pd.DataFrame:
